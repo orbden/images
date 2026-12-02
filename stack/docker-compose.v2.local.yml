@@ -64,19 +64,19 @@ services:
       - ${WCP_CADDY_LOG}:/var/log/caddy
 
   mariadb-11:
-    image: ${WCP_MARIADB_IMAGE:-mariadb:11.4@sha256:5e73baf8179b29f115101bb102763a47a017361f3e9792daccba6646c3ab1532}
+    image: ${WCP_MARIADB_IMAGE:-mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476}
 
   mariadb-13:
     image: ${WCP_MARIADB_13_IMAGE:-mariadb:13.0@sha256:54f493ea0d60b621a5bff84e5b20100f8b86b6efa6b79158e04756c5194a5e4d}
 
   valkey-9:
-    image: ${WCP_VALKEY_IMAGE:-valkey/valkey:9-alpine@sha256:c8e2d17498838af5d91e12eb7c11220b3434a7b7131a333e3af52ad5e0b80882}
+    image: ${WCP_VALKEY_IMAGE:-valkey/valkey:9-alpine@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742}
 
   postgres-18:
-    image: ${WCP_POSTGRES_IMAGE:-postgres:18-alpine@sha256:ff64c9e3bdf8e2120107d3559de8db314e8305f7e38c5105903c6295876738ff}
+    image: ${WCP_POSTGRES_IMAGE:-postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71}
 
   postgres-19:
-    image: ${WCP_POSTGRES_19_IMAGE:-postgres:19-alpine@sha256:8b0ff4cdf221f0c53d7fcda681d3b461be725c492cd881c5ec9c0ad25023f188}
+    image: ${WCP_POSTGRES_19_IMAGE:-postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f}
 
   meili-1:
     image: ${WCP_MEILISEARCH_IMAGE:-getmeili/meilisearch:v1.53.3@sha256:cf9bb47e8ecf080f0b3ca33f58a2f9d1e382d5479d360541df05e1c49841e4a9}
