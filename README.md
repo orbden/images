@@ -141,7 +141,7 @@ docker pull ghcr.io/orbden/postgres:18
 docker pull ghcr.io/orbden/postgres:19
 docker pull ghcr.io/orbden/valkey:9
 docker pull ghcr.io/orbden/meilisearch:1.53.3
-docker pull ghcr.io/orbden/node:26
+docker pull ghcr.io/orbden/node:24
 docker pull ghcr.io/orbden/rust:1
 docker pull ghcr.io/orbden/rust-runtime:12
 ```
