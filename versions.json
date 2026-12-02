@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "_comment": "Single source of truth for Docker image versions. Updated automatically by .github/workflows/update-docker-versions.yml",
-  "_updated": "2026-11-20",
+  "_updated": "2026-12-02",
   "platforms": [
     "linux/amd64",
     "linux/arm64"
@@ -85,13 +85,13 @@
           "id": "mariadb-11",
           "majorLine": "11",
           "version": "11.4",
-          "digest": "sha256:5e73baf8179b29f115101bb102763a47a017361f3e9792daccba6646c3ab1532",
+          "digest": "sha256:3142de550b6cd60c30636e2b260eb2f923fe10a5675e88dc86a8ea09eacda8c5",
           "platformDigests": {
-            "linux/amd64": "sha256:f6eca93803e34766e787a96bad9e2ac5abbcdcb8e7f390a6f34e9bf3eee525e6",
-            "linux/arm64": "sha256:7bbca77eb05b2f7f70ab0448f09f2e6db7721ce30611de7e783bd2c520bdbe62"
+            "linux/amd64": "sha256:1e6006c6d5ba9e11d067d6ec31b745cee59032bad44f151353aed0a98830e85a",
+            "linux/arm64": "sha256:d1dbd93d04e346feaee8179f2ca394812e746f059dc7542162ccd70693764bcf"
           },
           "supportStatus": "supported",
-          "resolvedVersion": "11.4.13"
+          "resolvedVersion": "11.4.14"
         },
         {
           "id": "mariadb-13",
@@ -122,7 +122,7 @@
           "id": "postgres-18",
           "majorLine": "18",
           "version": "18",
-          "digest": "sha256:ff64c9e3bdf8e2120107d3559de8db314e8305f7e38c5105903c6295876738ff",
+          "digest": "sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71",
           "platformDigests": {
             "linux/amd64": "sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba",
             "linux/arm64": "sha256:c69207a837b37339d626d730b7fe0cdd5445733fa1a9f61a65c0297a525e761f"
@@ -134,7 +134,7 @@
           "id": "postgres-19",
           "majorLine": "19",
           "version": "19",
-          "digest": "sha256:8b0ff4cdf221f0c53d7fcda681d3b461be725c492cd881c5ec9c0ad25023f188",
+          "digest": "sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f",
           "platformDigests": {
             "linux/amd64": "sha256:8e81a484097154610d0b72f2fd1b70e1f8c31fd6b743b6d0da8b2a8c1ab2ea1d",
             "linux/arm64": "sha256:8de50f3aa8f3da32960999886322bb746614951eed44304ea838b63430bb808a"
@@ -154,10 +154,10 @@
       "image": "valkey/valkey",
       "publishedImage": "ghcr.io/orbden/valkey",
       "version": "9",
-      "digest": "sha256:c8e2d17498838af5d91e12eb7c11220b3434a7b7131a333e3af52ad5e0b80882",
+      "digest": "sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742",
       "platformDigests": {
-        "linux/amd64": "sha256:e99efc1c5573be5e444c9ddeef424ad65f15b5e948206159274a2ca1c01f5541",
-        "linux/arm64": "sha256:94ccdde9df9e8e5b25d0fa13423c1494c838aa4fda36ec2c06d9b5dad35bcb26"
+        "linux/amd64": "sha256:ca8d8948b0cba1138480c813db24b6bdcad15d6e72a506c09905028d200a1ad0",
+        "linux/arm64": "sha256:de0c881360ce778b0a21b03da419d57d13cb5450a36571c7a482e5fe45d5d403"
       },
       "tagPattern": "{version}-alpine",
       "platforms": [
@@ -166,7 +166,7 @@
       ],
       "registryUrl": "https://hub.docker.com/v2/repositories/valkey/valkey/tags",
       "notes": "Redis-compatible. Alpine variant. Supports amd64 and arm64. 9.x is required for per-database ACL (one database per site).",
-      "resolvedVersion": "9.2"
+      "resolvedVersion": "9.2.1"
     },
     "meilisearch": {
       "image": "getmeili/meilisearch",
@@ -190,10 +190,10 @@
       "image": "node",
       "publishedImage": "ghcr.io/orbden/node",
       "version": "24",
-      "digest": "sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54",
+      "digest": "sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
       "platformDigests": {
-        "linux/amd64": "sha256:0e2646ab57e77b7a384a0cb59b6815b182c77e1f9c3ba36bd8435bd9c4e6680e",
-        "linux/arm64": "sha256:5f8fabfed57b75127de2f584593d67a9e8c90e6b0f65652871f9ef0f759c0299"
+        "linux/amd64": "sha256:8e12e31d005d7c14673383bdc64449a483168ec397230792c493fce5c28013e8",
+        "linux/arm64": "sha256:93da562578f137588e8f1c01684c502b82637e2b914c98e70f8fd623499d156e"
       },
       "tagPattern": "{version}-bookworm-slim",
       "platforms": [
@@ -202,7 +202,7 @@
       ],
       "registryUrl": "https://hub.docker.com/v2/repositories/library/node/tags",
       "notes": "Node.js LTS on Debian bookworm (glibc, so native npm modules install without a compiler for the common prebuilt targets). Re-tagged upstream image used for temporary npm builds and, per application, for hosted Node servers; no files are baked in. Supports amd64 and arm64.",
-      "resolvedVersion": "24"
+      "resolvedVersion": "24.23.0"
     }
   },
   "downloads": {
