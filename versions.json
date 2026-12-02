@@ -203,6 +203,42 @@
       "registryUrl": "https://hub.docker.com/v2/repositories/library/node/tags",
       "notes": "Node.js LTS on Debian bookworm (glibc, so native npm modules install without a compiler for the common prebuilt targets). Re-tagged upstream image used for temporary npm builds and, per application, for hosted Node servers; no files are baked in. Supports amd64 and arm64.",
       "resolvedVersion": "24"
+    },
+    "rust": {
+      "image": "rust",
+      "publishedImage": "ghcr.io/orbden/rust",
+      "version": "1",
+      "digest": "sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc",
+      "platformDigests": {
+        "linux/amd64": "sha256:7f55bdacb9854ccd96333fc949abd7a6d8b8eff9e0e50463b4980dd2b30eba57",
+        "linux/arm64": "sha256:84f97561042dd55e7468b69947699e96dd6bbc2471f7b7912f0623a3a7baf5b8"
+      },
+      "tagPattern": "{version}-slim-bookworm",
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "registryUrl": "https://hub.docker.com/v2/repositories/library/rust/tags",
+      "notes": "Rust toolchain on Debian bookworm (glibc, slim: gcc and libc, no pkg-config or OpenSSL headers). Re-tagged upstream image used only for temporary cargo builds of hosted Rust applications (Laravel Rust needs Rust 1.99 or later); no files are baked in. Supports amd64 and arm64.",
+      "resolvedVersion": "1.100.1"
+    },
+    "rust-runtime": {
+      "image": "debian",
+      "publishedImage": "ghcr.io/orbden/rust-runtime",
+      "version": "12",
+      "digest": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+      "platformDigests": {
+        "linux/amd64": "sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f",
+        "linux/arm64": "sha256:2c7d65beae867ab7d97e2dac88cd42dc17224fe1bc8e763c350bc2ce34962a1f"
+      },
+      "tagPattern": "{version}-slim",
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "registryUrl": "https://hub.docker.com/v2/repositories/library/debian/tags",
+      "notes": "Debian 12 (bookworm) slim, glibc. Re-tagged upstream image that runs a compiled Rust application binary (the release is mounted read-only; no files are baked in). Supports amd64 and arm64.",
+      "resolvedVersion": "12.15"
     }
   },
   "downloads": {
