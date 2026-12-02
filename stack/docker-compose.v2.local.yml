@@ -64,7 +64,7 @@ services:
       - ${WCP_CADDY_LOG}:/var/log/caddy
 
   mariadb-11:
-    image: ${WCP_MARIADB_IMAGE:-mariadb:11.4@sha256:3142de550b6cd60c30636e2b260eb2f923fe10a5675e88dc86a8ea09eacda8c5}
+    image: ${WCP_MARIADB_IMAGE:-mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476}
 
   mariadb-13:
     image: ${WCP_MARIADB_13_IMAGE:-mariadb:13.0@sha256:54f493ea0d60b621a5bff84e5b20100f8b86b6efa6b79158e04756c5194a5e4d}

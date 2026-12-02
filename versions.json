@@ -85,10 +85,10 @@
           "id": "mariadb-11",
           "majorLine": "11",
           "version": "11.4",
-          "digest": "sha256:3142de550b6cd60c30636e2b260eb2f923fe10a5675e88dc86a8ea09eacda8c5",
+          "digest": "sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
           "platformDigests": {
-            "linux/amd64": "sha256:1e6006c6d5ba9e11d067d6ec31b745cee59032bad44f151353aed0a98830e85a",
-            "linux/arm64": "sha256:d1dbd93d04e346feaee8179f2ca394812e746f059dc7542162ccd70693764bcf"
+            "linux/amd64": "sha256:27531ed8ecf140e69be6bbdf4f73cae8567825e6397a86d5c0507b9e64bd2b72",
+            "linux/arm64": "sha256:e903bc71fb41c0d27f65b7c06ec124de12f665a7bd850f2a28c732f076f73d64"
           },
           "supportStatus": "supported",
           "resolvedVersion": "11.4.14"
@@ -189,11 +189,11 @@
     "node": {
       "image": "node",
       "publishedImage": "ghcr.io/orbden/node",
-      "version": "24",
-      "digest": "sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+      "version": "26",
+      "digest": "sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c",
       "platformDigests": {
-        "linux/amd64": "sha256:8e12e31d005d7c14673383bdc64449a483168ec397230792c493fce5c28013e8",
-        "linux/arm64": "sha256:93da562578f137588e8f1c01684c502b82637e2b914c98e70f8fd623499d156e"
+        "linux/amd64": "sha256:6e51a111eda76beb77c2d4ff863d21727f0a4e11239afd06280c4a00b0b68c3a",
+        "linux/arm64": "sha256:c082ec6528d29c2c62eae18cb1382c24c84af98eb79926e12c9c5afb22d56f07"
       },
       "tagPattern": "{version}-bookworm-slim",
       "platforms": [
@@ -202,7 +202,7 @@
       ],
       "registryUrl": "https://hub.docker.com/v2/repositories/library/node/tags",
       "notes": "Node.js LTS on Debian bookworm (glibc, so native npm modules install without a compiler for the common prebuilt targets). Re-tagged upstream image used for temporary npm builds and, per application, for hosted Node servers; no files are baked in. Supports amd64 and arm64.",
-      "resolvedVersion": "24.23.0"
+      "resolvedVersion": "26.14.0"
     },
     "rust": {
       "image": "rust",
