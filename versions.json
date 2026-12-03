@@ -25,10 +25,10 @@
           "phpVersion": "8.3",
           "tag": "1-php8.3",
           "supportStatus": "supported",
-          "digest": "sha256:894cb84affc248c4ec725ff808570a2ab92a762ebdbb3500dd3435dbbf467e43",
+          "digest": "sha256:c56ff05caf986f75e37c255836c6d02947d72066eb0ec6c7fa7d0faa72757c0d",
           "platformDigests": {
-            "linux/arm64": "sha256:93bdb7b1109e6729e7d586d7af09393581ca6aba7e5150e639a8d6dd4c19616a",
-            "linux/amd64": "sha256:84b03b30e97265d2fa7d390bc4d54db9875c6952946265bf96a1b11106cc6d83"
+            "linux/arm64": "sha256:21e9acf1e21518ff8a564752d5f3a76474de56cca3e610e9b518105d65de3eaf",
+            "linux/amd64": "sha256:d01a6174570086038b8908cc51512c1a777f63d6498d02135be47e553e2ac1e2"
           }
         },
         {
@@ -37,10 +37,10 @@
           "phpVersion": "8.4",
           "tag": "1-php8.4",
           "supportStatus": "supported",
-          "digest": "sha256:57308a31c6d25a78dba1242ec2b1ecfff0fea1a030666b6a2e711ea90cf97ff5",
+          "digest": "sha256:8577185ff75cd235b1622a6c2e61763cbd917336c45607294d39905ce257739a",
           "platformDigests": {
-            "linux/amd64": "sha256:203e48ef9504ddca3ac9b2bceb62b5b60299e0bcc7a42c612dbeeac4ee4d7dac",
-            "linux/arm64": "sha256:b7112aa8c489c462a671037e4402d141d31cc44be18f45ad4aec9726b23c93bb"
+            "linux/amd64": "sha256:f0ee0357d8c0ec239184b0528faec92eb454ec06fcade468b3f587727b51f909",
+            "linux/arm64": "sha256:9ab9e6ec46d890e8993a4c281d8081a01ff91bc6de0e7feb33e5ff517c87fbf0"
           }
         },
         {
@@ -49,10 +49,10 @@
           "phpVersion": "8.5",
           "tag": "1-php8.5",
           "supportStatus": "supported",
-          "digest": "sha256:78b00e150468006dda94dba65a8573968da3a56745bc859c5d3a2435c6e590c9",
+          "digest": "sha256:02a95339230358f5cef69af24e3e2433434c95f0d8ead30658f956cbb88f653f",
           "platformDigests": {
-            "linux/amd64": "sha256:3cad6a1ea09a84aadaf3c6093f32bfc2ce986a69f2c30041241231e002624a62",
-            "linux/arm64": "sha256:986eaf3d296fcd43225bf8ddb28dd17b3e4fcaa845db7017ab0759813ae2d9f7"
+            "linux/amd64": "sha256:a3677a298cd7c1af0d2c87921a897478fedad18d8440f4b11cab2835aa32b01d",
+            "linux/arm64": "sha256:a46245821691d97ba90e31c4a8dd6ec9614ed93a3612ca9ed3f205c9067716bd"
           }
         },
         {
@@ -61,10 +61,10 @@
           "phpVersion": "8.2",
           "tag": "1-php8.2",
           "supportStatus": "supported",
-          "digest": "sha256:984715d11e51c58f9d862077d9c212ee4185625bf508c98aa0fdf702186aadff",
+          "digest": "sha256:14b592699020cf3771f2f942545455aeabe2e84146e4d047c4bb98f2207d0236",
           "platformDigests": {
-            "linux/amd64": "sha256:baf1377660a7477c325b7c8ea60139181341e413636d6fd4f8eaab0937f3af78",
-            "linux/arm64": "sha256:5f6e169b2c9f9f21eba3b5a853426ee7441b966e40daef7e4ae7369d2756ecb2"
+            "linux/amd64": "sha256:8b48943aa875c1394f50d610066f336fb201ec69acd1cd9d131a099594893e4c",
+            "linux/arm64": "sha256:f42fd9f6875914e58220b3e68a23a7ac2b7d8454041a48db8c2b6a9f3de874c0"
           }
         }
       ],
