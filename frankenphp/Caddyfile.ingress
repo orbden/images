@@ -24,9 +24,27 @@
 }
 
 # Container liveness endpoint. Independent of any site route or runtime pool.
+# Only from inside the container: anyone can send `Host: localhost`.
 http://localhost {
-    @healthcheck path /healthcheck
-    respond @healthcheck "OK" 200
+    @healthcheck {
+        path /healthcheck
+        remote_ip 127.0.0.1 ::1
+    }
+    handle @healthcheck {
+        respond "OK" 200
+    }
+    handle {
+        abort
+    }
+}
+
+# A request that names no site (the bare IP address, an unknown host name) gets
+# no response at all: the connection is closed, so nothing says that sites or a
+# web server are here. Over HTTPS such a request already fails the TLS
+# handshake. Redirects to HTTPS and ACME challenges of real sites are not
+# affected.
+http:// {
+    abort
 }
 
 # Ingress is the only public entry point (Compose layout v2). It terminates
