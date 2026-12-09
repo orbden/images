@@ -13,7 +13,8 @@ Custom Docker images for the OrbDen hosting stack — each one is a thin wrapper
 | `meilisearch` | `getmeili/meilisearch` | Lightweight full-text search engine (Elasticsearch alternative) |
 | `node`        | `node`                 | Node.js LTS (Debian bookworm), for temporary npm builds and per-application Node servers |
 | `rust`        | `rust`                 | Rust toolchain (Debian bookworm slim), for temporary cargo builds of hosted Rust applications |
-| `rust-runtime`| `debian`               | Debian 12 slim, runs a compiled Rust application binary |
+| `rust-runtime`| `debian`               | Debian 12 slim, runs a compiled Rust or Go application binary |
+| `go`          | `golang`               | Go toolchain (Debian bookworm), for temporary go builds of hosted Go applications |
 
 All images are built for `linux/amd64` and `linux/arm64` (Apple Silicon, AWS Graviton, Raspberry Pi).
 
@@ -144,6 +145,7 @@ docker pull ghcr.io/orbden/meilisearch:1.53.3
 docker pull ghcr.io/orbden/node:24
 docker pull ghcr.io/orbden/rust:1
 docker pull ghcr.io/orbden/rust-runtime:12
+docker pull ghcr.io/orbden/go:1
 ```
 
 ## Version management
