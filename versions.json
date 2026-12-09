@@ -239,6 +239,24 @@
       "registryUrl": "https://hub.docker.com/v2/repositories/library/debian/tags",
       "notes": "Debian 12 (bookworm) slim, glibc. Re-tagged upstream image that runs a compiled Rust application binary (the release is mounted read-only; no files are baked in). Supports amd64 and arm64.",
       "resolvedVersion": "12.15"
+    },
+    "go": {
+      "image": "golang",
+      "publishedImage": "ghcr.io/orbden/go",
+      "version": "1",
+      "digest": "sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f",
+      "platformDigests": {
+        "linux/amd64": "sha256:98a349c745bacbe5a9d82c4bdf1547eae9ce476a7e40a950b9b3fde86dc958f4",
+        "linux/arm64": "sha256:577fa27958e99c751f628805f89d2b2082411d9a451ee3a4624dfa0972bcd1b8"
+      },
+      "tagPattern": "{version}-bookworm",
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "registryUrl": "https://hub.docker.com/v2/repositories/library/golang/tags",
+      "notes": "Go toolchain on Debian bookworm (glibc, with gcc and git, so modules fetched from Git and cgo builds work). Re-tagged upstream image used only for temporary go builds of hosted Go applications (the image sets GOTOOLCHAIN=local, so a go.mod that asks for a newer Go is refused, never downloaded); no files are baked in. Supports amd64 and arm64.",
+      "resolvedVersion": "1.27.5"
     }
   },
   "downloads": {
