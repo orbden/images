@@ -19,6 +19,22 @@ on:
       - "frankenphp/wcp-wp"
       - "versions.json"
   workflow_dispatch:
+    inputs:
+      images:
+        description: "Which image to build and push; `all` builds every image"
+        type: choice
+        default: all
+        options:
+          - all
+          - frankenphp
+          - mariadb
+          - postgres
+          - valkey
+          - meilisearch
+          - node
+          - rust
+          - rust-runtime
+          - go
 
 permissions:
   contents: read
@@ -112,7 +128,9 @@ jobs:
       # upstream re-tags with no files baked in), or its versions.json entry
       # differs from the previous commit (frankenphp: ignoring the recorded
       # digests, which are outputs of a build, not inputs). workflow_dispatch ignores these outputs
-      # entirely (see per-job `if:` below) and always builds everything.
+      # entirely (a dispatch has no base commit, so every image would read as
+      # changed; the per-job `if:` below ignores them for a dispatch): it builds the image chosen in the
+      # `images` input, or everything for `all`.
       - name: Detect changed images
         id: changes
         env:
@@ -182,7 +200,7 @@ jobs:
   # extensions than running on a real arm64 runner.
   frankenphp-build:
     needs: versions
-    if: github.event_name == 'workflow_dispatch' || needs.versions.outputs.frankenphp_changed == 'true'
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'frankenphp')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.frankenphp_changed == 'true')
     strategy:
       fail-fast: false
       matrix:
@@ -245,7 +263,7 @@ jobs:
 
   frankenphp-merge:
     needs: [versions, frankenphp-build]
-    if: github.event_name == 'workflow_dispatch' || needs.versions.outputs.frankenphp_changed == 'true'
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'frankenphp')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.frankenphp_changed == 'true')
     strategy:
       fail-fast: false
       matrix:
@@ -303,7 +321,7 @@ jobs:
   # rebuilt (meilisearch only needs its healthcheck, which lives in compose).
   mariadb:
     needs: versions
-    if: github.event_name == 'workflow_dispatch' || needs.versions.outputs.mariadb_changed == 'true'
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'mariadb')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.mariadb_changed == 'true')
     strategy:
       fail-fast: false
       matrix:
@@ -327,7 +345,7 @@ jobs:
 
   valkey:
     needs: versions
-    if: github.event_name == 'workflow_dispatch' || needs.versions.outputs.valkey_changed == 'true'
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'valkey')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.valkey_changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -349,7 +367,7 @@ jobs:
   # like mariadb above: each line keeps its own tag and digest.
   postgres:
     needs: versions
-    if: github.event_name == 'workflow_dispatch' || needs.versions.outputs.postgres_changed == 'true'
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'postgres')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.postgres_changed == 'true')
     strategy:
       fail-fast: false
       matrix:
@@ -373,7 +391,7 @@ jobs:
 
   meilisearch:
     needs: versions
-    if: github.event_name == 'workflow_dispatch' || needs.versions.outputs.meilisearch_changed == 'true'
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'meilisearch')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.meilisearch_changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -393,7 +411,7 @@ jobs:
 
   node:
     needs: versions
-    if: github.event_name == 'workflow_dispatch' || needs.versions.outputs.node_changed == 'true'
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'node')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.node_changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -413,7 +431,7 @@ jobs:
 
   rust:
     needs: versions
-    if: github.event_name == 'workflow_dispatch' || needs.versions.outputs.rust_changed == 'true'
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'rust')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.rust_changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -433,7 +451,7 @@ jobs:
 
   rust-runtime:
     needs: versions
-    if: github.event_name == 'workflow_dispatch' || needs.versions.outputs.rust_runtime_changed == 'true'
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'rust-runtime')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.rust_runtime_changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -453,7 +471,7 @@ jobs:
 
   go:
     needs: versions
-    if: github.event_name == 'workflow_dispatch' || needs.versions.outputs.go_changed == 'true'
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'go')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.go_changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
