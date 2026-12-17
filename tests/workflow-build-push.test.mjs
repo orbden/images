@@ -26,7 +26,7 @@ test("tag lists come from docker/metadata-action without implicit latest tags", 
 test("the re-tag jobs keep their tags, sources and scan names", () => {
   const text = workflows.find((w) => w.name === "build-push.yml").text;
   const job = (name) => text.split(new RegExp(`^  ${name}:\\n`, "m"))[1].split(/^  (?=[\w-]+:\n)/m)[0];
-  for (const image of ["valkey", "meilisearch", "node", "rust", "rust-runtime", "go"]) {
+  for (const image of ["valkey", "meilisearch", "node", "rust", "rust-runtime", "go", "mailpit", "pgbouncer"]) {
     const body = job(image);
     assert.match(body, new RegExp(`image: ${image}\\n`));
     assert.match(body, /type=raw,value=\$\{\{ needs\.versions\.outputs\.\w+ \}\}\n\s+type=raw,value=latest\n/);

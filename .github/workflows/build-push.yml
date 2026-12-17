@@ -35,6 +35,8 @@ on:
           - rust
           - rust-runtime
           - go
+          - mailpit
+          - pgbouncer
 
 permissions:
   contents: read
@@ -64,7 +66,11 @@ jobs:
       rust_runtime: ${{ steps.v.outputs.rust_runtime }}
       rust_runtime_digest: ${{ steps.v.outputs.rust_runtime_digest }}
       go: ${{ steps.v.outputs.go }}
+      mailpit: ${{ steps.v.outputs.mailpit }}
+      pgbouncer: ${{ steps.v.outputs.pgbouncer }}
       go_digest: ${{ steps.v.outputs.go_digest }}
+      mailpit_digest: ${{ steps.v.outputs.mailpit_digest }}
+      pgbouncer_digest: ${{ steps.v.outputs.pgbouncer_digest }}
       frankenphp_changed: ${{ steps.changes.outputs.frankenphp }}
       mariadb_changed: ${{ steps.changes.outputs.mariadb }}
       valkey_changed: ${{ steps.changes.outputs.valkey }}
@@ -74,6 +80,8 @@ jobs:
       rust_changed: ${{ steps.changes.outputs.rust }}
       rust_runtime_changed: ${{ steps.changes.outputs.rust_runtime }}
       go_changed: ${{ steps.changes.outputs.go }}
+      mailpit_changed: ${{ steps.changes.outputs.mailpit }}
+      pgbouncer_changed: ${{ steps.changes.outputs.pgbouncer }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -121,7 +129,11 @@ jobs:
           echo "rust_runtime=$(jq -r '.images["rust-runtime"].version' versions.json)" >> $GITHUB_OUTPUT
           echo "rust_runtime_digest=$(jq -r '.images["rust-runtime"].digest' versions.json)" >> $GITHUB_OUTPUT
           echo "go=$(jq -r '.images.go.version' versions.json)" >> $GITHUB_OUTPUT
+          echo "mailpit=$(jq -r '.images.mailpit.version' versions.json)" >> $GITHUB_OUTPUT
+          echo "pgbouncer=$(jq -r '.images.pgbouncer.version' versions.json)" >> $GITHUB_OUTPUT
           echo "go_digest=$(jq -r '.images.go.digest' versions.json)" >> $GITHUB_OUTPUT
+          echo "mailpit_digest=$(jq -r '.images.mailpit.digest' versions.json)" >> $GITHUB_OUTPUT
+          echo "pgbouncer_digest=$(jq -r '.images.pgbouncer.digest' versions.json)" >> $GITHUB_OUTPUT
 
       # Per-image change detection: an image is "changed" if a file that goes
       # into it changed (frankenphp's COPY sources; the other images are
@@ -194,6 +206,8 @@ jobs:
           echo "rust=$(changed rust)" >> "$GITHUB_OUTPUT"
           echo "rust_runtime=$(changed rust-runtime)" >> "$GITHUB_OUTPUT"
           echo "go=$(changed go)" >> "$GITHUB_OUTPUT"
+          echo "mailpit=$(changed mailpit)" >> "$GITHUB_OUTPUT"
+          echo "pgbouncer=$(changed pgbouncer)" >> "$GITHUB_OUTPUT"
 
   # Built natively per-platform (no QEMU) and merged into one manifest below,
   # since arm64 under QEMU emulation is 5-10x slower for compiling PHP
@@ -488,3 +502,43 @@ jobs:
         with:
           image-ref: ghcr.io/${{ github.repository_owner }}/go:${{ needs.versions.outputs.go }}
           name: go
+
+  mailpit:
+    needs: versions
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'mailpit')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.mailpit_changed == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/retag-image
+        with:
+          image: mailpit
+          tags: |
+            type=raw,value=${{ needs.versions.outputs.mailpit }}
+            type=raw,value=latest
+          source: axllent/mailpit:v${{ needs.versions.outputs.mailpit }}@${{ needs.versions.outputs.mailpit_digest }}
+
+      - uses: ./.github/actions/scan-image
+        with:
+          image-ref: ghcr.io/${{ github.repository_owner }}/mailpit:${{ needs.versions.outputs.mailpit }}
+          name: mailpit
+
+  pgbouncer:
+    needs: versions
+    if: (github.event_name == 'workflow_dispatch' && (inputs.images == 'all' || inputs.images == 'pgbouncer')) || (github.event_name != 'workflow_dispatch' && needs.versions.outputs.pgbouncer_changed == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/retag-image
+        with:
+          image: pgbouncer
+          tags: |
+            type=raw,value=${{ needs.versions.outputs.pgbouncer }}
+            type=raw,value=latest
+          source: edoburu/pgbouncer:v${{ needs.versions.outputs.pgbouncer }}@${{ needs.versions.outputs.pgbouncer_digest }}
+
+      - uses: ./.github/actions/scan-image
+        with:
+          image-ref: ghcr.io/${{ github.repository_owner }}/pgbouncer:${{ needs.versions.outputs.pgbouncer }}
+          name: pgbouncer

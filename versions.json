@@ -257,6 +257,40 @@
       "registryUrl": "https://hub.docker.com/v2/repositories/library/golang/tags",
       "notes": "Go toolchain on Debian bookworm (glibc, with gcc and git, so modules fetched from Git and cgo builds work). Re-tagged upstream image used only for temporary go builds of hosted Go applications (the image sets GOTOOLCHAIN=local, so a go.mod that asks for a newer Go is refused, never downloaded); no files are baked in. Supports amd64 and arm64.",
       "resolvedVersion": "1.27.5"
+    },
+    "mailpit": {
+      "image": "axllent/mailpit",
+      "publishedImage": "ghcr.io/orbden/mailpit",
+      "version": "1.35.1",
+      "digest": "sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721",
+      "platformDigests": {
+        "linux/amd64": "sha256:c77114b22db59fa1ce39612a85f000fd078fc518d8f75283310b7b08a54ade77",
+        "linux/arm64": "sha256:355d64f177084899473ceab987c08ba954639612ebb88dd593438e933154d0f9"
+      },
+      "tagPattern": "v{version}",
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "registryUrl": "https://hub.docker.com/v2/repositories/axllent/mailpit/tags",
+      "resolvedVersion": "1.35.1"
+    },
+    "pgbouncer": {
+      "image": "edoburu/pgbouncer",
+      "publishedImage": "ghcr.io/orbden/pgbouncer",
+      "version": "1.26.1-p1",
+      "digest": "sha256:9a5a4be613e56b8f6aebe3af91bab83b730108832fa902b82e4c3ff534842680",
+      "platformDigests": {
+        "linux/amd64": "sha256:35edec3d16859dcd982b44752884fe1f4ea515655f5c5aaa3b4bf48ad9f9759e",
+        "linux/arm64": "sha256:b647789585dcb6d7969813bb940c882a794b2b197d604561ae7eb2d36857ebff"
+      },
+      "tagPattern": "v{version}",
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "registryUrl": "https://hub.docker.com/v2/repositories/edoburu/pgbouncer/tags",
+      "resolvedVersion": "1.26.1-p1"
     }
   },
   "downloads": {

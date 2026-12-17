@@ -20,6 +20,13 @@ All images are built for `linux/amd64` and `linux/arm64` (Apple Silicon, AWS Gra
 
 ## Quick start
 
+### Optional services
+
+| Service | Start with Docker Compose | Application connection |
+| --- | --- | --- |
+| Mailpit | Set `SITE_NETWORK` to an existing private staging network, then run `docker compose -p shop-staging-mail -f mailpit/docker-compose.yml up -d`. Use a separate project, network and `MAILPIT_UI_PORT` for each inbox. | Send staging SMTP to `mailpit:1025`. View messages at `http://127.0.0.1:8025` on the host or through SSH forwarding. The named volume retains up to 500 messages. |
+| PgBouncer | Set `PG_NETWORK` to the network shared by the app and PostgreSQL. Supply `DB_HOST` (the specific PostgreSQL service), `DB_NAME`, `DB_USER` and `DB_PASSWORD` through a private Compose env file. Run `docker compose --env-file pool.env -f pgbouncer/docker-compose.yml up -d`. | Connect to `pgbouncer:6432` with the application's database and role. Session pooling defaults to 10 backend connections per pool. Run a query through it before switching application traffic. |
+
 ```bash
 cp .env.example .env
 # Edit .env — set passwords; stack image versions come from versions.json

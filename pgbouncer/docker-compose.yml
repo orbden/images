@@ -1,0 +1,21 @@
+services:
+  pgbouncer:
+    image: edoburu/pgbouncer:v1.26.1-p1@sha256:9a5a4be613e56b8f6aebe3af91bab83b730108832fa902b82e4c3ff534842680
+    restart: unless-stopped
+    environment:
+      DB_HOST: ${DB_HOST:?set the PostgreSQL service name}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:?set the application database}
+      DB_USER: ${DB_USER:?set the application role}
+      DB_PASSWORD: ${DB_PASSWORD:?set the application role password}
+      AUTH_TYPE: scram-sha-256
+      POOL_MODE: session
+      DEFAULT_POOL_SIZE: ${DEFAULT_POOL_SIZE:-10}
+      LISTEN_PORT: 6432
+    networks:
+      - backend
+
+networks:
+  backend:
+    external: true
+    name: ${PG_NETWORK:?set the application and database network}

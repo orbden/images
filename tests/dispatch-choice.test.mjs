@@ -19,6 +19,8 @@ const JOBS = {
   rust: "rust",
   "rust-runtime": "rust-runtime",
   go: "go",
+  mailpit: "mailpit",
+  pgbouncer: "pgbouncer",
 };
 
 function condition(job) {

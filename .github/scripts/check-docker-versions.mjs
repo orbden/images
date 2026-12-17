@@ -24,6 +24,8 @@ const COMPOSE_PATHS = [
   join(ROOT, "postgres", "docker-compose.yml"),
   join(ROOT, "valkey", "docker-compose.yml"),
   join(ROOT, "meilisearch", "docker-compose.yml"),
+  join(ROOT, "mailpit", "docker-compose.yml"),
+  join(ROOT, "pgbouncer", "docker-compose.yml"),
 ];
 
 const DRY_RUN = process.env.DRY_RUN === "true";
@@ -78,7 +80,8 @@ async function latestStableVersion(image, currentMajor, tagPattern) {
     const name = t.name;
     if (!name.startsWith(prefix) || !name.endsWith(suffix)) return false;
     const version = name.slice(prefix.length, name.length - suffix.length);
-    if (!/^\d+(\.\d+)*$/.test(version)) return false;
+    const stableVersion = image === "edoburu/pgbouncer" ? /^\d+\.\d+\.\d+-p\d+$/ : /^\d+(\.\d+)*$/;
+    if (!stableVersion.test(version)) return false;
     if (/alpha|beta|rc|preview|dev/i.test(version)) return false;
     const images = t.images ?? [];
     const hasAmd64 = images.some((i) => i.architecture === "amd64" && i.os === "linux");
@@ -91,8 +94,8 @@ async function latestStableVersion(image, currentMajor, tagPattern) {
   const versionOf = (name) => name.slice(prefix.length, name.length - suffix.length);
 
   stable.sort((a, b) => {
-    const av = versionOf(a.name).split(".").map(Number);
-    const bv = versionOf(b.name).split(".").map(Number);
+    const av = versionOf(a.name).split(/\.|-p/).map(Number);
+    const bv = versionOf(b.name).split(/\.|-p/).map(Number);
     for (let i = 0; i < Math.max(av.length, bv.length); i++) {
       const diff = (bv[i] ?? 0) - (av[i] ?? 0);
       if (diff !== 0) return diff;
