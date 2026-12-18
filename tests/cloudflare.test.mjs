@@ -12,14 +12,14 @@ function fixture(run) {
   const temp = mkdtempSync(join(tmpdir(), "cloudflare-test-"));
   try {
     mkdirSync(join(temp, ".github/scripts"), { recursive: true });
-    mkdirSync(join(temp, "frankenphp/caddy-global/trusted-proxies"), { recursive: true });
+    mkdirSync(join(temp, "images/frankenphp/caddy-global/trusted-proxies"), { recursive: true });
     for (const file of ["lib.mjs", "update-cloudflare-ranges.mjs"]) {
       copyFileSync(join(root, ".github/scripts", file), join(temp, ".github/scripts", file));
     }
     const preload = join(temp, "mock-fetch.mjs");
     writeFileSync(preload, `globalThis.fetch = async (url) => new Response(url.endsWith('ips-v4') ? process.env.TEST_IPV4 : process.env.TEST_IPV6, {status: Number(process.env.TEST_STATUS || 200)});`);
     const output = join(temp, "output");
-    const target = join(temp, "frankenphp/caddy-global/trusted-proxies/cloudflare.caddyfile");
+    const target = join(temp, "images/frankenphp/caddy-global/trusted-proxies/cloudflare.caddyfile");
     writeFileSync(output, "");
     const execute = (env = {}) => spawnSync(process.execPath, ["--import", pathToFileURL(preload).href, join(temp, ".github/scripts/update-cloudflare-ranges.mjs")], {
       encoding: "utf8", env: { ...process.env, TEST_IPV4: "192.0.2.0/24\n192.0.2.0/24\n", TEST_IPV6: "2001:db8::/32\n", TEST_STATUS: "200", DRY_RUN: "false", ...env, GITHUB_OUTPUT: output },

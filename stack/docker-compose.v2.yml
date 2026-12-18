@@ -26,7 +26,7 @@ services:
       - "443:443"
       - "443:443/udp"
     volumes:
-      - ../frankenphp/Caddyfile.ingress:/etc/caddy/Caddyfile:ro
+      - ../images/frankenphp/Caddyfile.ingress:/etc/caddy/Caddyfile:ro
       - /etc/wcp/ingress.d:/etc/wcp/ingress.d:ro
       # Prebuilt static sites published by the engine (site.publishStatic).
       # Read-only and separate from /var/www so ingress can never serve or
@@ -74,8 +74,8 @@ services:
     image: ${WCP_FRANKENPHP_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.3@sha256:2f8042cfe5a7f95c5206b422cd77c58ed0a47b293337ec3733e0309874ce285e}
     restart: unless-stopped
     volumes:
-      - ../frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
-      - ../frankenphp/php.ini:/usr/local/etc/php/conf.d/wp-performance.ini:ro
+      - ../images/frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
+      - ../images/frankenphp/php.ini:/usr/local/etc/php/conf.d/wp-performance.ini:ro
       - /etc/wcp/runtimes/fp1-php83:/etc/wcp/runtime.d:ro
       - /etc/wcp/site-services/fp1-php83:/etc/wcp/site-services
       # Engine-managed tools (tool.install), e.g. WP-CLI; read-only.
@@ -119,8 +119,8 @@ services:
     restart: unless-stopped
     profiles: ["php-8.2"]
     volumes:
-      - ../frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
-      - ../frankenphp/php.ini:/usr/local/etc/php/conf.d/wp-performance.ini:ro
+      - ../images/frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
+      - ../images/frankenphp/php.ini:/usr/local/etc/php/conf.d/wp-performance.ini:ro
       - /etc/wcp/runtimes/fp1-php82:/etc/wcp/runtime.d:ro
       - /etc/wcp/site-services/fp1-php82:/etc/wcp/site-services
       # Engine-managed tools (tool.install), e.g. WP-CLI; read-only.
@@ -156,8 +156,8 @@ services:
     restart: unless-stopped
     profiles: ["php-8.4"]
     volumes:
-      - ../frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
-      - ../frankenphp/php.ini:/usr/local/etc/php/conf.d/wp-performance.ini:ro
+      - ../images/frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
+      - ../images/frankenphp/php.ini:/usr/local/etc/php/conf.d/wp-performance.ini:ro
       - /etc/wcp/runtimes/fp1-php84:/etc/wcp/runtime.d:ro
       - /etc/wcp/site-services/fp1-php84:/etc/wcp/site-services
       # Engine-managed tools (tool.install), e.g. WP-CLI; read-only.
@@ -193,8 +193,8 @@ services:
     restart: unless-stopped
     profiles: ["php-8.5"]
     volumes:
-      - ../frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
-      - ../frankenphp/php.ini:/usr/local/etc/php/conf.d/wp-performance.ini:ro
+      - ../images/frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
+      - ../images/frankenphp/php.ini:/usr/local/etc/php/conf.d/wp-performance.ini:ro
       - /etc/wcp/runtimes/fp1-php85:/etc/wcp/runtime.d:ro
       - /etc/wcp/site-services/fp1-php85:/etc/wcp/site-services
       # Engine-managed tools (tool.install), e.g. WP-CLI; read-only.
@@ -234,7 +234,7 @@ services:
       MARIADB_PASSWORD: ${MARIADB_PASSWORD:?required}
     volumes:
       - mariadb_data:/var/lib/mysql
-      - ../mariadb/conf.d:/etc/mysql/conf.d:ro
+      - ../images/mariadb/conf.d:/etc/mysql/conf.d:ro
     # `WCP_MARIADB_11_ALIAS` is set to the old service name after `db.migrateMariadbLine`
     # moved that line's databases here, so sites keep their DB_HOST.
     networks:
@@ -282,7 +282,7 @@ services:
       MARIADB_PASSWORD: ${MARIADB_PASSWORD:?required}
     volumes:
       - mariadb_13_data:/var/lib/mysql
-      - ../mariadb/conf.d:/etc/mysql/conf.d:ro
+      - ../images/mariadb/conf.d:/etc/mysql/conf.d:ro
     # `WCP_MARIADB_13_ALIAS` is set to the old service name after `db.migrateMariadbLine`
     # moved that line's databases here, so sites keep their DB_HOST.
     networks:
@@ -325,9 +325,9 @@ services:
     environment:
       VALKEY_ADMIN_PASSWORD: ${VALKEY_ADMIN_PASSWORD:?required}
     volumes:
-      - ../valkey/valkey.conf:/etc/valkey/valkey.conf:ro
-      - ../valkey/wcp-valkey-start.sh:/etc/valkey/wcp-valkey-start.sh:ro
-      - ../valkey/wcp-valkey-cli.sh:/etc/valkey/wcp-valkey-cli.sh:ro
+      - ../images/valkey/valkey.conf:/etc/valkey/valkey.conf:ro
+      - ../images/valkey/wcp-valkey-start.sh:/etc/valkey/wcp-valkey-start.sh:ro
+      - ../images/valkey/wcp-valkey-cli.sh:/etc/valkey/wcp-valkey-cli.sh:ro
       - valkey_data:/data
       - valkey_socket:/run/valkey
     networks:
@@ -367,7 +367,7 @@ services:
       PGDATA: /var/lib/postgresql/18/docker
     volumes:
       - postgres_18_data:/var/lib/postgresql
-      - ../postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ../images/postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
     networks:
       - backend
     profiles:
@@ -412,7 +412,7 @@ services:
       PGDATA: /var/lib/postgresql/19/docker
     volumes:
       - postgres_19_data:/var/lib/postgresql
-      - ../postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ../images/postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
     networks:
       backend:
         aliases:

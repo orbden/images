@@ -52,7 +52,7 @@ function officialBuild(service, entry, version, digest, name = service) {
 const builds = [
   ...images.frankenphp.runtimes.filter((runtime) => runtime.supportStatus === "supported").map((runtime) => ({
     name: `frankenphp:${runtime.phpVersion}`, group: "frankenphp", official: false,
-    tag: `wcp/frankenphp:${runtime.tag}`, context: join(directory, "frankenphp"),
+    tag: `wcp/frankenphp:${runtime.tag}`, context: join(directory, "images", "frankenphp"),
     buildArgs: { FRANKENPHP_VERSION: images.frankenphp.baseVersion, PHP_VERSION: runtime.phpVersion },
   })),
   ...images.mariadb.runtimes.filter((runtime) => runtime.supportStatus === "supported").map((runtime) =>

@@ -4,7 +4,7 @@ services:
     container_name: valkey
     restart: unless-stopped
     env_file:
-      - path: ../.env
+      - path: ../../.env
         required: false
     # The start script writes the ACL file from VALKEY_ADMIN_PASSWORD, then
     # hands over to the image's entrypoint (which drops root).

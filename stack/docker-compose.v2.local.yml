@@ -4,10 +4,10 @@
 # (/etc/wcp/ingress.d, /etc/wcp/runtime.d, /var/www, /var/log/caddy) - those
 # host paths only make sense on an actually managed server.
 #
-# Unlike frankenphp/docker-compose.yml's standalone single-container setup,
+# Unlike images/frankenphp/docker-compose.yml's standalone single-container setup,
 # this does NOT drop the Caddyfile / php.ini bind mounts: v2's ingress and
 # runtime-pool Caddyfiles (Caddyfile.ingress / Caddyfile.runtime) aren't
-# baked into any image - frankenphp/Dockerfile only bakes the single
+# baked into any image - images/frankenphp/Dockerfile only bakes the single
 # Caddyfile used for that standalone setup - so the bind mount is the only
 # way either role gets its actual config.
 #
@@ -19,7 +19,7 @@ services:
   ingress:
     image: ${WCP_INGRESS_IMAGE:-wcp/frankenphp:1-php8.3}
     volumes:
-      - ../frankenphp/Caddyfile.ingress:/etc/caddy/Caddyfile:ro
+      - ../images/frankenphp/Caddyfile.ingress:/etc/caddy/Caddyfile:ro
       - ${WCP_INGRESS_D}:/etc/wcp/ingress.d:ro
       - caddy_data:/data
       - caddy_config:/config
@@ -28,8 +28,8 @@ services:
   runtime-fp1-php83:
     image: ${WCP_FRANKENPHP_IMAGE:-wcp/frankenphp:1-php8.3}
     volumes:
-      - ../frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
-      - ../frankenphp/php.ini:/usr/local/etc/php/conf.d/wp-performance.ini:ro
+      - ../images/frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
+      - ../images/frankenphp/php.ini:/usr/local/etc/php/conf.d/wp-performance.ini:ro
       - ${WCP_RUNTIME_D}:/etc/wcp/runtime.d:ro
       - ${WCP_SITE_SERVICES_D:-${WCP_RUNTIME_D}/site-services}/fp1-php83:/etc/wcp/site-services
       - ${WCP_TOOLS_D:-${WCP_RUNTIME_D}/tools}:/opt/wcp-tools:ro

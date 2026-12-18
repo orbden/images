@@ -4,7 +4,7 @@ services:
     container_name: mariadb
     restart: unless-stopped
     env_file:
-      - path: ../.env
+      - path: ../../.env
         required: false
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?required}

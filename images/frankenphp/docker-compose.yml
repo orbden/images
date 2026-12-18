@@ -7,7 +7,7 @@ services:
     container_name: frankenphp
     restart: unless-stopped
     env_file:
-      - path: ../.env
+      - path: ../../.env
         required: false   # falls back to inline defaults if .env absent
     ports:
       - "80:80"

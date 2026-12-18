@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     command: postgres -c config_file=/etc/postgresql/postgresql.conf
     env_file:
-      - path: ../.env
+      - path: ../../.env
         required: false
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-admin}
