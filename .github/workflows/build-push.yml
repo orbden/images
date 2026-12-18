@@ -268,7 +268,7 @@ jobs:
           digest="${{ steps.build.outputs.digest }}"
           touch "/tmp/digests/${digest#sha256:}"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: digests-${{ matrix.php }}-${{ env.PLATFORM_SLUG }}
           path: /tmp/digests/*
@@ -287,7 +287,7 @@ jobs:
       # The local composite actions below live in this repository.
       - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: /tmp/digests
           pattern: digests-${{ matrix.php }}-*
