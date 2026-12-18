@@ -16,7 +16,7 @@ for (const runtime of frankenphp.runtimes.filter((item) => item.supportStatus ==
     const docker = (...args) => spawnSync("docker", args, { encoding: "utf8", maxBuffer: 20 * 1024 * 1024, timeout: 1800000 });
     const check = (result, description) => assert.equal(result.status, 0, `${description}: ${result.error?.message ?? ""}\n${result.stdout}\n${result.stderr}`);
     try {
-      check(docker("build", "--tag", image, "--build-arg", `FRANKENPHP_VERSION=${frankenphp.baseVersion}`, "--build-arg", `PHP_VERSION=${runtime.phpVersion}`, join(root, "frankenphp")), "build");
+      check(docker("build", "--tag", image, "--build-arg", `FRANKENPHP_VERSION=${frankenphp.baseVersion}`, "--build-arg", `PHP_VERSION=${runtime.phpVersion}`, join(root, "images", "frankenphp")), "build");
       check(docker("run", "--rm", "--network", "none", "--entrypoint", "frankenphp", image, "validate", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"), "Caddy configuration");
       const code = '$required = ["redis", "Zend OPcache", "imagick", "intl", "apcu", "igbinary", "mysqli", "pdo_mysql", "pdo_pgsql"]; foreach ($required as $name) { if (!extension_loaded($name)) { fwrite(STDERR, "Missing extension: $name\\n"); exit(1); } }';
       check(docker("run", "--rm", "--network", "none", "--entrypoint", "php", image, "-r", code), "PHP extensions");
