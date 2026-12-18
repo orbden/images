@@ -100,7 +100,7 @@ test("build script resolves the repository from an unrelated working directory",
   assert.equal(result.status, 0, result.stderr);
   const { builds } = JSON.parse(result.stdout);
   assert.ok(builds.length > 0);
-  assert.ok(builds.every((build) => build.context === join(directory, "frankenphp")));
+  assert.ok(builds.every((build) => build.context === join(directory, "images", "frankenphp")));
 });
 
 test("--check resolves the version checker from the repository and uses dry-run", () => {

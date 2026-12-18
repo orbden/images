@@ -2,7 +2,7 @@
 # Run after building:
 #   container-structure-test test \
 #     --image wcp/frankenphp:1-php8.3 \
-#     --config frankenphp/structure-test.yaml
+#     --config images/frankenphp/structure-test.yaml
 #
 # Install container-structure-test:
 #   https://github.com/GoogleContainerTools/container-structure-test

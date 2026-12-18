@@ -40,7 +40,7 @@ jobs:
         if: steps.ranges.outputs.changed == 'true' && inputs.dry_run != 'true'
         uses: ./.github/actions/open-update-pr
         with:
-          diff-paths: frankenphp/caddy-global/trusted-proxies/cloudflare.caddyfile
+          diff-paths: images/frankenphp/caddy-global/trusted-proxies/cloudflare.caddyfile
           branch: chore/cloudflare-ranges
           commit-message: "chore: update Cloudflare proxy ranges"
           title: "chore: update Cloudflare proxy ranges"

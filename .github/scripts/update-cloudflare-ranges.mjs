@@ -14,7 +14,7 @@ import { appendOutputs, fetchOk } from "./lib.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(scriptDir, "..", "..");
-const targetPath = join(rootDir, "frankenphp", "caddy-global", "trusted-proxies", "cloudflare.caddyfile");
+const targetPath = join(rootDir, "images", "frankenphp", "caddy-global", "trusted-proxies", "cloudflare.caddyfile");
 const sources = {
   ipv4: "https://www.cloudflare.com/ips-v4",
   ipv6: "https://www.cloudflare.com/ips-v6",

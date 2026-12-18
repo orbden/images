@@ -20,12 +20,12 @@ const VERSIONS_PATH = join(ROOT, "versions.json");
 const COMPOSE_PATHS = [
   join(ROOT, "stack", "docker-compose.v2.yml"),
   join(ROOT, "stack", "docker-compose.v2.local.yml"),
-  join(ROOT, "mariadb", "docker-compose.yml"),
-  join(ROOT, "postgres", "docker-compose.yml"),
-  join(ROOT, "valkey", "docker-compose.yml"),
-  join(ROOT, "meilisearch", "docker-compose.yml"),
-  join(ROOT, "mailpit", "docker-compose.yml"),
-  join(ROOT, "pgbouncer", "docker-compose.yml"),
+  join(ROOT, "images", "mariadb", "docker-compose.yml"),
+  join(ROOT, "images", "postgres", "docker-compose.yml"),
+  join(ROOT, "images", "valkey", "docker-compose.yml"),
+  join(ROOT, "images", "meilisearch", "docker-compose.yml"),
+  join(ROOT, "images", "mailpit", "docker-compose.yml"),
+  join(ROOT, "images", "pgbouncer", "docker-compose.yml"),
 ];
 
 const DRY_RUN = process.env.DRY_RUN === "true";
@@ -332,7 +332,7 @@ for (const [key, cfg] of Object.entries(versions.images)) {
 
     if (key === "frankenphp" && extraChanges.baseVersion && !DRY_RUN) {
       // Keep the Dockerfile default aligned with the catalog's base release.
-      const dockerfile = join(ROOT, "frankenphp", "Dockerfile");
+      const dockerfile = join(ROOT, "images", "frankenphp", "Dockerfile");
       writeFileSync(
         dockerfile,
         readFileSync(dockerfile, "utf8").replace(/^ARG FRANKENPHP_VERSION=.*$/m, `ARG FRANKENPHP_VERSION=${extraChanges.baseVersion}`),

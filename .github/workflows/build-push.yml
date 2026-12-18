@@ -9,14 +9,14 @@ on:
     # not change an image, so they must not rebuild or move any tag. Per-image
     # filtering inside versions.json is done by the "Detect changed images" step.
     paths:
-      - "frankenphp/Dockerfile"
-      - "frankenphp/.dockerignore"
-      - "frankenphp/Caddyfile"
-      - "frankenphp/php.ini"
-      - "frankenphp/caddy-global/**"
-      - "frankenphp/docker-entrypoint.d/**"
-      - "frankenphp/docker-entrypoint.sh"
-      - "frankenphp/wcp-wp"
+      - "images/frankenphp/Dockerfile"
+      - "images/frankenphp/.dockerignore"
+      - "images/frankenphp/Caddyfile"
+      - "images/frankenphp/php.ini"
+      - "images/frankenphp/caddy-global/**"
+      - "images/frankenphp/docker-entrypoint.d/**"
+      - "images/frankenphp/docker-entrypoint.sh"
+      - "images/frankenphp/wcp-wp"
       - "versions.json"
   workflow_dispatch:
     inputs:
@@ -165,10 +165,10 @@ jobs:
           inputs() {
             case "$1" in
               frankenphp)
-                echo frankenphp/Dockerfile frankenphp/.dockerignore \
-                  frankenphp/Caddyfile frankenphp/php.ini frankenphp/caddy-global \
-                  frankenphp/docker-entrypoint.d frankenphp/docker-entrypoint.sh \
-                  frankenphp/wcp-wp
+                echo images/frankenphp/Dockerfile images/frankenphp/.dockerignore \
+                  images/frankenphp/Caddyfile images/frankenphp/php.ini images/frankenphp/caddy-global \
+                  images/frankenphp/docker-entrypoint.d images/frankenphp/docker-entrypoint.sh \
+                  images/frankenphp/wcp-wp
                 ;;
             esac
           }
@@ -244,7 +244,7 @@ jobs:
       - uses: docker/build-push-action@v7
         id: build
         with:
-          context: ./frankenphp
+          context: ./images/frankenphp
           platforms: ${{ matrix.platform }}
           build-args: |
             FRANKENPHP_VERSION=${{ needs.versions.outputs.frankenphp_base }}

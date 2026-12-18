@@ -7,7 +7,7 @@ services:
     container_name: meilisearch
     restart: unless-stopped
     env_file:
-      - path: ../.env
+      - path: ../../.env
         required: false
     environment:
       MEILI_MASTER_KEY: ${MEILISEARCH_MASTER_KEY:?required}

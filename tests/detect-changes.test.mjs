@@ -44,7 +44,7 @@ function changedAfter(change) {
   const repo = mkdtempSync(join(tmpdir(), "images-detect-"));
   try {
     cpSync(join(directory, "versions.json"), join(repo, "versions.json"));
-    cpSync(join(directory, "frankenphp"), join(repo, "frankenphp"), { recursive: true });
+    cpSync(join(directory, "images/frankenphp"), join(repo, "images/frankenphp"), { recursive: true });
     git(repo, "init", "-q");
     git(repo, "add", "-A");
     git(repo, "commit", "-qm", "base");
@@ -68,12 +68,12 @@ function changedAfter(change) {
 const none = { frankenphp: "false", mariadb: "false", valkey: "false", postgres: "false", meilisearch: "false", node: "false", rust: "false", rust_runtime: "false", go: "false", mailpit: "false", pgbouncer: "false" };
 
 workflowTest("a compose or documentation change in frankenphp rebuilds nothing", () => {
-  assert.deepEqual(changedAfter((repo) => appendFileSync(join(repo, "frankenphp/docker-compose.yml"), "# note\n")), none);
-  assert.deepEqual(changedAfter((repo) => writeFileSync(join(repo, "frankenphp/README.md"), "notes\n")), none);
+  assert.deepEqual(changedAfter((repo) => appendFileSync(join(repo, "images/frankenphp/docker-compose.yml"), "# note\n")), none);
+  assert.deepEqual(changedAfter((repo) => writeFileSync(join(repo, "images/frankenphp/README.md"), "notes\n")), none);
 });
 
 workflowTest("a file that goes into the frankenphp image rebuilds frankenphp only", () => {
-  assert.deepEqual(changedAfter((repo) => appendFileSync(join(repo, "frankenphp/Dockerfile"), "# note\n")), { ...none, frankenphp: "true" });
+  assert.deepEqual(changedAfter((repo) => appendFileSync(join(repo, "images/frankenphp/Dockerfile"), "# note\n")), { ...none, frankenphp: "true" });
 });
 
 workflowTest("recorded digests are build outputs: a digest-only change rebuilds nothing", () => {
