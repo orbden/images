@@ -32,18 +32,28 @@ const DRY_RUN = process.env.DRY_RUN === "true";
 
 // ── Docker Hub helpers ────────────────────────────────────────────────────────
 
-async function fetchTags(image, pageSize = 100) {
+// Images such as node and golang publish hundreds of variant tags a week, so
+// the tag a release line uses (`24-bookworm-slim`) can fall outside the first
+// page. `nameFilter` narrows the query to tags containing that text, and up
+// to `maxPages` pages are read.
+async function fetchTags(image, { nameFilter = "", pageSize = 100, maxPages = 5 } = {}) {
   const [namespace, name] = image.includes("/")
     ? image.split("/")
     : ["library", image];
-  const url = `https://hub.docker.com/v2/repositories/${namespace}/${name}/tags?page_size=${pageSize}&ordering=last_updated`;
-  const res = await fetchOk(
-    url,
-    { headers: { Accept: "application/json" } },
-    (target, response) => `Docker Hub ${target} → ${response.status}`,
-  );
-  const data = await res.json();
-  return data.results ?? [];
+  const filter = nameFilter ? `&name=${encodeURIComponent(nameFilter)}` : "";
+  let url = `https://hub.docker.com/v2/repositories/${namespace}/${name}/tags?page_size=${pageSize}&ordering=last_updated${filter}`;
+  const results = [];
+  for (let page = 0; url && page < maxPages; page++) {
+    const res = await fetchOk(
+      url,
+      { headers: { Accept: "application/json" } },
+      (target, response) => `Docker Hub ${target} → ${response.status}`,
+    );
+    const data = await res.json();
+    results.push(...(data.results ?? []));
+    url = data.next ?? null;
+  }
+  return results;
 }
 
 /**
@@ -73,8 +83,8 @@ function splitTagPattern(tagPattern) {
  * separately; it is never substituted for an existing user-selectable line.
  */
 async function latestStableVersion(image, currentMajor, tagPattern) {
-  const tags = await fetchTags(image);
   const { prefix, suffix } = splitTagPattern(tagPattern);
+  const tags = await fetchTags(image, { nameFilter: suffix.replace(/^-/, "") });
 
   const stable = tags.filter((t) => {
     const name = t.name;
