@@ -19,7 +19,7 @@ services:
     # explicitly uses the catalog's PHP 8.3 carrier image (PHP is inert in
     # this role). The tag remains for readability, while the OCI index digest
     # makes the actual multi-arch image immutable.
-    image: ${WCP_INGRESS_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.3@sha256:c56ff05caf986f75e37c255836c6d02947d72066eb0ec6c7fa7d0faa72757c0d}
+    image: ${WCP_INGRESS_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.3@sha256:2f8042cfe5a7f95c5206b422cd77c58ed0a47b293337ec3733e0309874ce285e}
     restart: unless-stopped
     ports:
       - "80:80"
@@ -71,7 +71,7 @@ services:
     # without the id silently lying about what's actually running (RP-03).
     # Mirrors runtime-fp1-php84/85 below, which already hardcode their own
     # PHP component the same way.
-    image: ${WCP_FRANKENPHP_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.3@sha256:c56ff05caf986f75e37c255836c6d02947d72066eb0ec6c7fa7d0faa72757c0d}
+    image: ${WCP_FRANKENPHP_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.3@sha256:2f8042cfe5a7f95c5206b422cd77c58ed0a47b293337ec3733e0309874ce285e}
     restart: unless-stopped
     volumes:
       - ../frankenphp/Caddyfile.runtime:/etc/caddy/Caddyfile:ro
@@ -115,7 +115,7 @@ services:
   # (8.3). Ingress reverse-proxies to these by domain. Started on demand via
   # --profile php-8.X - not running by default (mirrors docker-compose.yml).
   runtime-fp1-php82:
-    image: ${WCP_FRANKENPHP_82_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.2@sha256:14b592699020cf3771f2f942545455aeabe2e84146e4d047c4bb98f2207d0236}
+    image: ${WCP_FRANKENPHP_82_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.2@sha256:26279a4db62321191bda07eabcfa469b931e90d337e008bbd26b6ac804228a53}
     restart: unless-stopped
     profiles: ["php-8.2"]
     volumes:
@@ -152,7 +152,7 @@ services:
       start_period: 15s
 
   runtime-fp1-php84:
-    image: ${WCP_FRANKENPHP_84_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.4@sha256:8577185ff75cd235b1622a6c2e61763cbd917336c45607294d39905ce257739a}
+    image: ${WCP_FRANKENPHP_84_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.4@sha256:9c8c071a1cd6c4519fd52c0855466fe8a3a3e2258e4f972af6de7ea5dd190803}
     restart: unless-stopped
     profiles: ["php-8.4"]
     volumes:
@@ -189,7 +189,7 @@ services:
       start_period: 15s
 
   runtime-fp1-php85:
-    image: ${WCP_FRANKENPHP_85_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.5@sha256:02a95339230358f5cef69af24e3e2433434c95f0d8ead30658f956cbb88f653f}
+    image: ${WCP_FRANKENPHP_85_IMAGE:-ghcr.io/orbden/frankenphp:1-php8.5@sha256:793051258640f50e8daa8010f084602a687c0781b3b9d2565920b1b4c080558c}
     restart: unless-stopped
     profiles: ["php-8.5"]
     volumes:
