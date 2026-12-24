@@ -32,10 +32,12 @@ re-tagged upstream images, published under the upstream digest.
 ## versions.json
 
 All image versions live in `versions.json`. The
-`.github/workflows/update-versions.yml` workflow runs on the 1st of every
-month, checks Docker Hub for new releases and opens a pull request when it
-finds updates. A new major line is reported in that pull request but never
-applied automatically.
+`.github/scripts/check-docker-versions.mjs` script checks Docker Hub for new
+releases; run it on your machine about once a month and commit the result (the
+hosted `update-versions.yml` workflow is manual only, because hosted minutes are
+metered). A new major line is reported but never applied automatically. The
+Cloudflare proxy ranges are refreshed the same way with
+`node .github/scripts/update-cloudflare-ranges.mjs`.
 
 `downloads` in the same file pins application archives the panel installs (for
 example Joomla's full package): an HTTPS URL on the project's own release server
