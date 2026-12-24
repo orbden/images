@@ -1,9 +1,8 @@
 name: Update Docker Versions
 
 on:
-  schedule:
-    # 08:00 UTC on the 1st of every month
-    - cron: "0 8 1 * *"
+  # Manual only: hosted minutes are metered. Run the script from the repository
+  # root on your machine (see docs/versions.md) and commit the result.
   workflow_dispatch:
     inputs:
       dry_run:
